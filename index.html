@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Chef - Trợ Lý Dinh Dưỡng & Đầu Bếp AI Toàn Diện</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#FFF5F5',
+                            100: '#FFE3E3',
+                            200: '#FFC9C9',
+                            300: '#FFA3A3',
+                            400: '#FF7575',
+                            500: '#FF6B6B', // Coral Red Primary
+                            600: '#FA5252',
+                            700: '#E03131',
+                            800: '#C22525',
+                            900: '#9C1C1C',
+                        },
+                        cream: {
+                            50: '#FDFDFB',
+                            100: '#FAF9F6', // Premium Off-White Background
+                            200: '#F4F2EB',
+                            300: '#EAE6DB',
+                        }
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 50px -12px rgba(255, 107, 107, 0.12)',
+                        'floating': '0 30px 60px -15px rgba(0, 0, 0, 0.08)',
+                        'inner-soft': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.03)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #1A1A1A;
+            overflow-x: hidden;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #FFC9C9;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF6B6B;
+        }
+
+        /* Phone screen tab transition */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-gray-800 selection:bg-brand-100 selection:text-brand-700">
+
+    <!-- NAVIGATION HEADER -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glassmorphism shadow-sm" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div
+                    class="w-10 h-10 bg-brand-500 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-brand-500/30 transform group-hover:rotate-12 transition-transform duration-300">
+                    <i data-lucide="chef-hat" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight text-gray-900">Fresh <span
+                        class="text-brand-500">Chef</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-gray-600">
+                <a href="#features" class="hover:text-brand-500 transition-colors">Tính năng chính</a>
+                <a href="#simulator" class="hover:text-brand-500 transition-colors flex items-center gap-1">
+                    <span class="inline-block w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                    Trải nghiệm Demo
+                </a>
+                <a href="#nutrition-info" class="hover:text-brand-500 transition-colors">Tính toán Calo</a>
+                <a href="#gamification" class="hover:text-brand-500 transition-colors">Hệ thống Cấp bậc</a>
+                <a href="#download" class="hover:text-brand-500 transition-colors">Tải ứng dụng</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <a href="#simulator"
+                    class="hidden sm:inline-flex items-center px-4 py-2 border border-brand-200 text-sm font-semibold rounded-xl text-brand-600 bg-brand-50/50 hover:bg-brand-50 transition-all">
+                    Dùng thử Online
+                </a>
+                <a href="#download"
+                    class="inline-flex items-center px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold rounded-xl shadow-lg shadow-brand-500/20 transform hover:-translate-y-0.5 transition-all">
+                    Tải Miễn Phí
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-24 overflow-hidden">
+        <!-- Floating background elements -->
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-brand-200/30 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute top-1/3 right-10 w-80 h-80 bg-orange-200/20 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Text Left -->
+            <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                <div
+                    class="inline-flex items-center gap-2 bg-brand-50 border border-brand-100 px-4 py-1.5 rounded-full text-brand-600 text-sm font-semibold shadow-inner-soft">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-brand-500"></i>
+                    Bản đồ toàn diện ẩm thực lành mạnh thế hệ mới
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-gray-950">
+                    Ăn ngon, sống khỏe<br>
+                    Cùng <span class="gradient-text">Trợ Lý Đầu Bếp AI</span> cá nhân hóa
+                </h1>
+
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Fresh Chef không chỉ là ứng dụng nấu ăn. Chúng tôi kết hợp sức mạnh trí tuệ nhân tạo của
+                    <strong>Gemini 2.5 Flash</strong> cùng bộ đo lường dinh dưỡng <strong>BMR & TDEE khoa học</strong>
+                    để thiết kế hành trình ẩm thực dành riêng cho bạn.
+                </p>
+
+                <!-- Key Metrics row -->
+                <div class="grid grid-cols-3 gap-6 py-4 max-w-lg mx-auto lg:mx-0">
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-cream-200">
+                        <div class="text-3xl font-bold text-brand-500">20+</div>
+                        <div class="text-xs text-gray-500 mt-1">Món Việt chuẩn dinh dưỡng</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-cream-200">
+                        <div class="text-3xl font-bold text-emerald-600">99%</div>
+                        <div class="text-xs text-gray-500 mt-1">AI phản hồi chính xác</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-cream-200">
+                        <div class="text-3xl font-bold text-orange-500">Offline</div>
+                        <div class="text-xs text-gray-500 mt-1">Hỗ trợ khẩn cấp 24/7</div>
+                    </div>
+                </div>
+
+                <!-- CTA buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#simulator"
+                        class="w-full sm:w-auto px-8 py-4 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl shadow-xl shadow-brand-500/20 transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                        Trải nghiệm Demo Ngay
+                    </a>
+                    <a href="#features"
+                        class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-gray-50 text-gray-700 font-bold rounded-2xl border border-gray-200 hover:border-gray-300 transition-all flex items-center justify-center gap-2 shadow-sm">
+                        Tìm hiểu thêm
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Rating trust badge -->
+                <div class="flex items-center justify-center lg:justify-start space-x-3 text-sm text-gray-500">
+                    <div class="flex text-yellow-400">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <span>Đánh giá 4.9/5 sao bởi hơn 15,000 đầu bếp gia đình</span>
+                </div>
+            </div>
+
+            <!-- Hero Phone Right Mockup (Interactive Preview) -->
+            <div id="simulator" class="lg:col-span-5 flex justify-center relative scroll-mt-28">
+                <!-- Decorative background elements -->
+                <div
+                    class="absolute inset-0 bg-gradient-to-tr from-brand-300/10 to-orange-300/10 rounded-full blur-2xl scale-110 -z-10">
+                </div>
+
+                <!-- Mockup Wrapper -->
+                <div
+                    class="relative w-[340px] h-[680px] bg-slate-900 rounded-[50px] p-3 shadow-floating border-4 border-slate-800">
+                    <!-- Dynamic Island / Speaker -->
+                    <div
+                        class="absolute top-4 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-2xl z-40 flex items-center justify-end px-4">
+                        <div class="w-2 h-2 rounded-full bg-slate-800"></div>
+                    </div>
+
+                    <!-- Screen Container -->
+                    <div
+                        class="w-full h-full bg-[#FAF9F6] rounded-[38px] overflow-hidden relative border border-slate-700/50 flex flex-col select-none">
+                        <!-- Phone Header Status Bar -->
+                        <div
+                            class="px-6 pt-5 pb-2 flex justify-between items-center text-[11px] font-bold text-gray-800 bg-white/70 backdrop-blur z-30">
+                            <div>09:25</div>
+                            <div class="flex items-center space-x-1.5">
+                                <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                                <i data-lucide="battery" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+
+                        <!-- Mini App Screens (Swappable inside mockup - MATCHING 5 TAB SYSTEM) -->
+                        <div class="flex-1 overflow-y-auto relative bg-[#FAF9F6] pb-16 flex flex-col"
+                            id="phoneScreenContainer">
+
+                            <!-- TAB 1: TRANG CHỦ (Home Screen - screenshot 09.13.21.jpg) -->
+                            <div id="screen-home" class="tab-content active px-4 pt-3 space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <div class="text-xs text-gray-500">Chào bạn, 👋</div>
+                                        <div class="text-lg font-bold text-gray-900">Hôm nay nấu gì?</div>
+                                    </div>
+                                    <!-- Sparkle icon matches 09.13.21.jpg -> click to open Chef AI Assistant Overlay -->
+                                    <button onclick="toggleChefAiModal()"
+                                        class="w-8 h-8 rounded-full bg-rose-50 flex items-center justify-center text-brand-500 hover:scale-110 active:scale-95 transition-all">
+                                        <i data-lucide="sparkles" class="w-4 h-4 fill-current"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Gợi ý banner -->
+                                <div
+                                    class="bg-gradient-to-r from-red-50 to-orange-50 border border-brand-100 p-4 rounded-2xl relative overflow-hidden">
+                                    <span class="absolute top-2 right-2 text-rose-400 opacity-20"><i data-lucide="flame"
+                                            class="w-12 h-12"></i></span>
+                                    <span
+                                        class="bg-brand-100 text-brand-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Gợi
+                                        ý cho bạn</span>
+                                    <h4 class="font-bold text-gray-900 text-sm mt-1.5">Bún bò giò heo</h4>
+                                    <div class="flex items-center space-x-3 text-[10px] text-gray-500 mt-2">
+                                        <span class="flex items-center gap-0.5"><i data-lucide="clock"
+                                                class="w-3 h-3"></i> 180 phút</span>
+                                        <span class="flex items-center gap-0.5"><i data-lucide="star"
+                                                class="w-3 h-3 text-yellow-400 fill-current"></i> 4.6</span>
+                                        <span class="flex items-center gap-0.5"><i data-lucide="users"
+                                                class="w-3 h-3"></i> 4 người</span>
+                                    </div>
+                                </div>
+
+                                <!-- Món ngon nổi bật grid -->
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <h5 class="text-xs font-bold text-gray-800">Món ngon nổi bật</h5>
+                                        <span class="text-[10px] text-brand-500 font-semibold cursor-pointer"
+                                            onclick="switchScreen('explore')">Tất cả</span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <!-- Card 1: Sữa chua mix trái cây -->
+                                        <div class="bg-white p-2 rounded-xl border border-gray-100 relative shadow-sm cursor-pointer"
+                                            onclick="openRecipeDetail('Sữa chua mix trái cây')">
+                                            <button
+                                                class="absolute top-3 right-3 w-6 h-6 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-gray-400 hover:text-brand-500 shadow-sm z-10">
+                                                <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                            <div
+                                                class="w-full h-20 bg-orange-50 rounded-lg flex items-center justify-center mb-1.5 relative overflow-hidden">
+                                                <span class="text-4xl">🍓</span>
+                                                <span
+                                                    class="absolute top-1 left-1 bg-brand-50 text-brand-600 px-1 rounded text-[8px] font-extrabold">trái
+                                                    cây</span>
+                                            </div>
+                                            <div class="font-bold text-[10px] text-gray-900 truncate">Sữa chua mix trái
+                                                cây</div>
+                                            <div
+                                                class="text-[8px] text-gray-400 mt-0.5 flex items-center justify-between">
+                                                <span>⏱️ 15 phút</span>
+                                                <span class="font-semibold text-yellow-500">⭐ 4.3</span>
+                                            </div>
+                                        </div>
+                                        <!-- Card 2: Bánh mì gối hoa đậu biếc -->
+                                        <div class="bg-white p-2 rounded-xl border border-gray-100 relative shadow-sm cursor-pointer"
+                                            onclick="openRecipeDetail('Bánh mì gối hoa đậu biếc 🍞🌀')">
+                                            <button
+                                                class="absolute top-3 right-3 w-6 h-6 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-gray-400 hover:text-brand-500 shadow-sm z-10">
+                                                <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                            <div
+                                                class="w-full h-20 bg-blue-50 rounded-lg flex items-center justify-center mb-1.5 relative overflow-hidden">
+                                                <span class="text-4xl">🍞</span>
+                                                <span
+                                                    class="absolute top-1 left-1 bg-brand-50 text-brand-600 px-1 rounded text-[8px] font-extrabold">bánh
+                                                    mì</span>
+                                            </div>
+                                            <div class="font-bold text-[10px] text-gray-900 truncate">Bánh mì gối hoa
+                                                đậu biếc 🍞🌀 (Butter...</div>
+                                            <div
+                                                class="text-[8px] text-gray-400 mt-0.5 flex items-center justify-between">
+                                                <span>⏱️ 1h 45p</span>
+                                                <span class="font-semibold text-yellow-500">⭐ 4.9</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TAB 2: KHÁM PHÁ (Explore Screen - screenshot 09.13.27.jpg) -->
+                            <div id="screen-explore" class="tab-content px-4 pt-3 space-y-4">
+                                <h4 class="text-lg font-bold text-gray-900">Khám phá</h4>
+
+                                <!-- Smart Search Input Simulator -->
+                                <div class="relative">
+                                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
+                                    <input type="text" placeholder="Tìm công thức nấu ăn"
+                                        class="w-full bg-white text-xs border border-gray-100 rounded-xl pl-9 pr-4 py-2.5 shadow-sm text-gray-700 focus:outline-none">
+                                </div>
+
+                                <!-- Smart Refrigerator Banner -->
+                                <div
+                                    class="bg-brand-400 text-white p-4 rounded-2xl shadow-lg shadow-brand-500/10 relative overflow-hidden flex items-center justify-between">
+                                    <div class="space-y-1 max-w-[65%] z-10">
+                                        <div class="text-[9px] uppercase font-bold tracking-wider text-brand-100">GỢI Ý
+                                            THÔNG MINH ✨</div>
+                                        <h4 class="font-extrabold text-xs">Tủ lạnh bạn còn gì?</h4>
+                                        <p class="text-[8px] text-brand-50 mt-1 leading-normal">Chọn nguyên liệu bạn có,
+                                            chúng tôi sẽ gợi ý món ngon cho bạn!</p>
+                                    </div>
+                                    <button
+                                        class="bg-white text-brand-500 text-[9px] font-extrabold px-3 py-1.5 rounded-xl shrink-0 shadow-sm z-10">Thử
+                                        ngay</button>
+                                    <span class="absolute right-[-10px] bottom-[-10px] text-6xl opacity-10">🥣</span>
+                                </div>
+
+                                <!-- Xu hướng tags from screenshot 09.13.27.jpg -->
+                                <div>
+                                    <h5 class="text-xs font-bold text-gray-900 mb-2.5">Xu hướng</h5>
+                                    <div class="flex flex-wrap gap-1.5 text-[10px]">
+                                        <span
+                                            class="bg-white border border-gray-100 hover:border-brand-200 text-gray-700 px-3 py-1.5 rounded-full cursor-pointer transition-colors">cơm
+                                            tấm</span>
+                                        <span
+                                            class="bg-white border border-gray-100 hover:border-brand-200 text-gray-700 px-3 py-1.5 rounded-full cursor-pointer transition-colors">đồ
+                                            ăn thanh nhiệt</span>
+                                        <span
+                                            class="bg-white border border-gray-100 hover:border-brand-200 text-gray-700 px-3 py-1.5 rounded-full cursor-pointer transition-colors">mồi
+                                            nhậu</span>
+                                        <span
+                                            class="bg-white border border-gray-100 hover:border-brand-200 text-gray-700 px-3 py-1.5 rounded-full cursor-pointer transition-colors">phở</span>
+                                        <span
+                                            class="bg-white border border-gray-100 hover:border-brand-200 text-gray-700 px-3 py-1.5 rounded-full cursor-pointer transition-colors">bánh
+                                            mì</span>
+                                        <span
+                                            class="bg-white border border-gray-100 hover:border-brand-200 text-gray-700 px-3 py-1.5 rounded-full cursor-pointer transition-colors">trái
+                                            cây</span>
+                                        <span
+                                            class="bg-white border border-gray-100 hover:border-brand-200 text-gray-700 px-3 py-1.5 rounded-full cursor-pointer transition-colors">các
+                                            loại ốc</span>
+                                        <span
+                                            class="bg-white border border-gray-100 hover:border-brand-200 text-gray-700 px-3 py-1.5 rounded-full cursor-pointer transition-colors">bún
+                                            bò</span>
+                                        <span
+                                            class="bg-white border border-gray-100 hover:border-brand-200 text-gray-700 px-3 py-1.5 rounded-full cursor-pointer transition-colors">thịt
+                                            heo</span>
+                                        <span
+                                            class="bg-white border border-gray-100 hover:border-brand-200 text-gray-700 px-3 py-1.5 rounded-full cursor-pointer transition-colors">gỏi
+                                            cuốn</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TAB 3: CỘNG ĐỒNG (Community Screen - screenshots 09.13.32.jpg / 09.13.34.jpg) -->
+                            <div id="screen-community" class="tab-content px-4 pt-3 space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <h4 class="text-lg font-bold text-gray-900">Cộng đồng</h4>
+                                    <button
+                                        class="w-8 h-8 bg-brand-50 rounded-full flex items-center justify-center text-brand-500 hover:scale-105 active:scale-95 transition-all">
+                                        <i data-lucide="plus" class="w-4.5 h-4.5"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Feed Filters -->
+                                <div class="flex space-x-2 text-[10px] font-bold">
+                                    <span
+                                        class="bg-brand-500 text-white px-3 py-1.5 rounded-full cursor-pointer shadow-sm shadow-brand-500/10">Đã
+                                        kết nối</span>
+                                    <span
+                                        class="bg-white border border-gray-100 text-gray-500 px-3 py-1.5 rounded-full cursor-pointer hover:border-brand-100">Khám
+                                        phá</span>
+                                    <span
+                                        class="bg-white border border-gray-100 text-gray-500 px-3 py-1.5 rounded-full cursor-pointer hover:border-brand-100">Của
+                                        bạn</span>
+                                </div>
+
+                                <!-- Suggested Chefs Horizontal Carousel (screenshot 09.13.34.jpg) -->
+                                <div>
+                                    <h5 class="text-xs font-bold text-gray-900 mb-2 flex justify-between items-center">
+                                        Đầu bếp gợi ý</h5>
+                                    <div class="flex space-x-3 overflow-x-auto scrollbar-hide py-1">
+                                        <div
+                                            class="bg-white p-2 rounded-xl border border-gray-100 text-center space-y-1.5 min-w-[90px] shrink-0 shadow-inner-soft">
+                                            <div
+                                                class="w-9 h-9 rounded-full bg-amber-100 mx-auto flex items-center justify-center text-xs">
+                                                ☕</div>
+                                            <div class="font-bold text-[8px] text-gray-800 truncate">System Ad...</div>
+                                            <button
+                                                class="bg-brand-50 text-brand-500 text-[7px] font-extrabold py-0.5 px-2 rounded-full w-full">Đã
+                                                kết nối</button>
+                                        </div>
+                                        <div
+                                            class="bg-white p-2 rounded-xl border border-gray-100 text-center space-y-1.5 min-w-[90px] shrink-0 shadow-inner-soft">
+                                            <div
+                                                class="w-9 h-9 rounded-full bg-blue-100 mx-auto flex items-center justify-center text-xs">
+                                                🤵</div>
+                                            <div class="font-bold text-[8px] text-gray-800 truncate">Admin User</div>
+                                            <button
+                                                class="bg-brand-50 text-brand-500 text-[7px] font-extrabold py-0.5 px-2 rounded-full w-full">Đã
+                                                kết nối</button>
+                                        </div>
+                                        <div
+                                            class="bg-white p-2 rounded-xl border border-gray-100 text-center space-y-1.5 min-w-[90px] shrink-0 shadow-inner-soft">
+                                            <div
+                                                class="w-9 h-9 rounded-full bg-emerald-100 mx-auto flex items-center justify-center text-xs">
+                                                🥑</div>
+                                            <div class="font-bold text-[8px] text-gray-800 truncate">nguyenvanan</div>
+                                            <button
+                                                class="bg-brand-50 text-brand-500 text-[7px] font-extrabold py-0.5 px-2 rounded-full w-full">Đã
+                                                kết nối</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Feed Post Card (screenshot 09.13.32.jpg) -->
+                                <div class="bg-white p-3 rounded-2xl border border-gray-100 space-y-2.5 shadow-sm">
+                                    <div class="flex items-center justify-between text-[10px]">
+                                        <div class="flex items-center space-x-1.5">
+                                            <div
+                                                class="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-white font-bold text-[8px]">
+                                                AV</div>
+                                            <div>
+                                                <div class="font-bold text-gray-900">nguyenvanan</div>
+                                                <div class="text-[7px] text-gray-400">1 ngày trước</div>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="bg-emerald-50 text-emerald-700 text-[8px] font-extrabold px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                                            <i data-lucide="award" class="w-2.5 h-2.5"></i> SỔ TAY ĐẦU BẾP
+                                        </span>
+                                    </div>
+
+                                    <!-- Post Image Placeholder -->
+                                    <div
+                                        class="w-full h-28 bg-[#F4F2EB] rounded-xl relative overflow-hidden flex flex-col items-center justify-center border border-gray-50">
+                                        <span class="text-3xl">🥗🍅🥑</span>
+                                        <div
+                                            class="absolute bottom-2 left-2 bg-black/60 backdrop-blur text-[8px] text-white px-2 py-0.5 rounded">
+                                            Kem trái cây tươi</div>
+                                    </div>
+
+                                    <p class="text-[9px] text-gray-600 leading-normal">
+                                        Vừa chia sẻ công thức làm món "Kem trái cây tươi" siêu ngon và chuẩn vị. Cả nhà
+                                        cùng vào xem chi tiết và trổ tài nha!
+                                    </p>
+
+                                    <!-- Stars -->
+                                    <div class="flex text-yellow-400">
+                                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                        <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    </div>
+
+                                    <div
+                                        class="flex justify-between items-center text-[9px] text-gray-400 pt-1 border-t border-gray-50">
+                                        <div class="flex space-x-3">
+                                            <button
+                                                class="flex items-center gap-1 hover:text-brand-500 font-semibold text-gray-500">
+                                                <i data-lucide="flame" class="w-3 h-3"></i> Ngon! (12)
+                                            </button>
+                                            <button
+                                                class="flex items-center gap-1 hover:text-brand-500 font-semibold text-gray-500">
+                                                <i data-lucide="message-square" class="w-3 h-3"></i> Bình luận
+                                            </button>
+                                        </div>
+                                        <button
+                                            class="flex items-center gap-1 hover:text-brand-500 font-semibold text-gray-500">
+                                            <i data-lucide="share" class="w-3 h-3"></i> Chia sẻ
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TAB 4: SỔ TAY / MEAL PLANNER (Sổ tay Screen) -->
+                            <div id="screen-cookbook" class="tab-content px-4 pt-3 space-y-4">
+                                <h4 class="text-lg font-bold text-gray-900">Sổ tay nấu ăn</h4>
+
+                                <!-- Cookbook inner sections -->
+                                <div
+                                    class="bg-white p-3 rounded-2xl border border-gray-100 space-y-3 shadow-sm text-xs">
+                                    <h5
+                                        class="font-extrabold text-gray-800 border-b border-gray-50 pb-1.5 flex items-center gap-1.5">
+                                        <i data-lucide="calendar" class="w-4 h-4 text-brand-500"></i> Lịch ăn tuần
+                                    </h5>
+                                    <div class="space-y-2">
+                                        <div
+                                            class="flex justify-between items-center bg-gray-50 p-2 rounded-xl text-[10px]">
+                                            <span class="font-bold text-gray-700">Sáng - Thứ Hai</span>
+                                            <span
+                                                class="bg-brand-50 text-brand-600 px-2 py-0.5 rounded-full font-bold">Salad
+                                                bơ</span>
+                                        </div>
+                                        <div
+                                            class="flex justify-between items-center bg-gray-50 p-2 rounded-xl text-[10px]">
+                                            <span class="font-bold text-gray-700">Trưa - Thứ Hai</span>
+                                            <span
+                                                class="bg-brand-50 text-brand-600 px-2 py-0.5 rounded-full font-bold">Ức
+                                                gà áp chảo</span>
+                                        </div>
+                                        <div
+                                            class="flex justify-between items-center bg-gray-50 p-2 rounded-xl text-[10px]">
+                                            <span class="font-bold text-gray-700">Tối - Thứ Hai</span>
+                                            <span
+                                                class="bg-brand-50 text-brand-600 px-2 py-0.5 rounded-full font-bold">Bún
+                                                bò giò heo</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Shopping list generator widget -->
+                                <div
+                                    class="bg-slate-950 text-white p-4 rounded-2xl space-y-2 relative overflow-hidden shadow">
+                                    <div class="z-10 relative">
+                                        <h5 class="font-bold text-xs flex items-center gap-1"><i
+                                                data-lucide="shopping-cart" class="w-3.5 h-3.5 text-brand-400"></i> Giỏ
+                                            chợ tự động</h5>
+                                        <p class="text-[9px] text-slate-300 mt-1 leading-normal">Tổng hợp toàn bộ nguyên
+                                            liệu của thực đơn tuần chỉ trong 1-chạm!</p>
+                                        <button
+                                            class="bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-[8px] uppercase tracking-wider px-3 py-1.5 rounded-lg mt-2.5 transition-colors">Tạo
+                                            giỏ chợ ngay</button>
+                                    </div>
+                                    <span class="absolute right-[-15px] bottom-[-15px] text-6xl opacity-10">🛒</span>
+                                </div>
+                            </div>
+
+                            <!-- TAB 5: CÁ NHÂN & DINH DƯỠNG (Profile & Mifflin-St Jeor planner) -->
+                            <div id="screen-profile" class="tab-content px-4 pt-3 space-y-4">
+                                <h4 class="text-lg font-bold text-gray-900">Cá nhân</h4>
+
+                                <!-- User Info Card & Gamification Progress (spec) -->
+                                <div class="bg-white p-3.5 rounded-2xl border border-gray-100 space-y-3 shadow-sm">
+                                    <div class="flex items-center space-x-3">
+                                        <div
+                                            class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center text-lg shadow-inner-soft">
+                                            👨‍🍳</div>
+                                        <div>
+                                            <div class="font-bold text-xs text-gray-900">Bếp trưởng nguyenvanan</div>
+                                            <div class="text-[8px] text-gray-400">Cấp độ 12 • Trợ lý đầu bếp</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- XP Progress bar (Orange/Coral) -->
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between text-[8px] font-bold text-brand-500">
+                                            <span>Tiến trình cấp bậc XP</span>
+                                            <span>850 / 1250 XP</span>
+                                        </div>
+                                        <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                                            <div class="bg-brand-500 h-full rounded-full" style="width: 68%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Mifflin-St Jeor interactive trigger -->
+                                <div
+                                    class="bg-emerald-600 text-white p-4 rounded-2xl shadow-lg relative overflow-hidden">
+                                    <h5 class="font-extrabold text-xs flex items-center gap-1.5"><i
+                                            data-lucide="activity" class="w-4 h-4"></i> Mifflin-St Jeor Planner</h5>
+                                    <p class="text-[9px] text-emerald-100 mt-1 leading-normal">Điều chỉnh chỉ số chiều
+                                        cao, cân nặng cơ thể và tính toán tức thì lượng Calo/Macro lý tưởng.</p>
+                                    <button onclick="switchScreen('nutrition')"
+                                        class="bg-white text-emerald-700 font-extrabold text-[8px] uppercase tracking-wider px-3 py-1.5 rounded-lg mt-2.5 shadow-sm hover:bg-emerald-50 transition-colors">Thiết
+                                        lập dinh dưỡng</button>
+                                    <span class="absolute right-[-10px] bottom-[-10px] text-6xl opacity-10">⚖️</span>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN: DINH DƯỠNG CHI TIẾT (Opened from Cá nhân) -->
+                            <div id="screen-nutrition" class="tab-content px-4 pt-3 space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <h4 class="font-bold text-gray-900 text-sm">Hồ Sơ Dinh Dưỡng</h4>
+                                    <span
+                                        class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5">
+                                        <i data-lucide="activity" class="w-2.5 h-2.5"></i> Mifflin-St Jeor
+                                    </span>
+                                </div>
+
+                                <!-- Input Simulator Widget -->
+                                <div
+                                    class="bg-white p-3 rounded-2xl border border-gray-100 space-y-2.5 shadow-sm text-xs">
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="text-[9px] text-gray-400 uppercase font-bold">Chiều
+                                                cao</label>
+                                            <input type="number" id="mock-height" value="170"
+                                                class="w-full bg-gray-50 border border-gray-100 rounded-lg p-1 text-center font-bold text-gray-800 focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="text-[9px] text-gray-400 uppercase font-bold">Cân nặng</label>
+                                            <input type="number" id="mock-weight" value="65"
+                                                class="w-full bg-gray-50 border border-gray-100 rounded-lg p-1 text-center font-bold text-gray-800 focus:outline-none">
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="text-[9px] text-gray-400 uppercase font-bold">Tuổi</label>
+                                            <input type="number" id="mock-age" value="25"
+                                                class="w-full bg-gray-50 border border-gray-100 rounded-lg p-1 text-center font-bold text-gray-800 focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="text-[9px] text-gray-400 uppercase font-bold">Mục tiêu</label>
+                                            <select id="mock-goal"
+                                                class="w-full bg-gray-50 border border-gray-100 rounded-lg p-1 text-[10px] text-center font-bold text-gray-800 focus:outline-none">
+                                                <option value="lose">Giảm cân (-500 kcal)</option>
+                                                <option value="maintain" selected>Giữ cân bằng</option>
+                                                <option value="gain">Tăng cân (+300 kcal)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button onclick="calculateMockMacros()"
+                                        class="w-full py-1.5 bg-brand-500 text-white font-bold rounded-lg text-[10px] uppercase tracking-wider hover:bg-brand-600 transition-colors">Tính
+                                        Toán Ngay</button>
+                                </div>
+
+                                <!-- Result Widget -->
+                                <div class="bg-slate-900 text-white p-3.5 rounded-2xl space-y-3 shadow-md">
+                                    <div class="flex justify-between items-center border-b border-white/10 pb-1.5">
+                                        <span class="text-[9px] text-slate-400 font-bold uppercase">Mục tiêu hàng
+                                            ngày</span>
+                                        <span class="text-[10px] text-brand-300 font-extrabold" id="mock-tdee-val">2,050
+                                            Kcal</span>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div>
+                                            <div class="flex justify-between text-[9px] text-slate-300 mb-1">
+                                                <span>Đạm (Protein)</span>
+                                                <span class="font-bold" id="p-gram">128g / 512 Kcal</span>
+                                            </div>
+                                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                                <div class="bg-brand-400 h-full rounded-full" style="width: 25%"></div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-[9px] text-slate-300 mb-1">
+                                                <span>Tinh bột (Carbs)</span>
+                                                <span class="font-bold" id="c-gram">230g / 920 Kcal</span>
+                                            </div>
+                                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                                <div class="bg-emerald-400 h-full rounded-full" style="width: 45%">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-[9px] text-slate-300 mb-1">
+                                                <span>Chất béo (Fat)</span>
+                                                <span class="font-bold" id="f-gram">68g / 612 Kcal</span>
+                                            </div>
+                                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                                <div class="bg-orange-400 h-full rounded-full" style="width: 30%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- CHEF AI ASSISTANT BOTTOM SHEET OVERLAY (screenshot 09.25.39.png) -->
+                        <div id="chefai-bottom-sheet"
+                            class="absolute bottom-0 left-0 right-0 h-[82%] bg-white rounded-t-[28px] shadow-floating z-50 flex flex-col translate-y-full transition-transform duration-300 border-t border-gray-100">
+                            <!-- Bottom sheet bar handle -->
+                            <div class="w-10 h-1 bg-gray-200 rounded-full mx-auto my-2 shrink-0"></div>
+
+                            <!-- Modern Top App Bar from 09.25.39.png -->
+                            <div class="px-4 pb-3 flex items-center justify-between border-b border-gray-50 bg-white">
+                                <div class="flex items-center space-x-1.5">
+                                    <div class="w-5 h-5 text-brand-500 flex items-center justify-center">
+                                        <i data-lucide="sparkles" class="w-4 h-4 fill-current"></i>
+                                    </div>
+                                    <span class="text-xs font-extrabold text-gray-900">Chef AI Assistant</span>
+                                    <span
+                                        class="bg-rose-50 text-brand-500 text-[8px] font-bold px-1.5 py-0.5 rounded-full">Trợ
+                                        lý bếp</span>
+                                </div>
+                                <button onclick="toggleChefAiModal()"
+                                    class="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-gray-900 hover:bg-gray-50 rounded-full transition-colors">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Chat Feed Area from 09.25.39.png -->
+                            <div class="flex-1 px-4 py-3 overflow-y-auto space-y-3" id="chatBox">
+                                <!-- Welcome Bubble -->
+                                <div class="flex items-start">
+                                    <div
+                                        class="bg-[#F2F4F7] text-gray-800 p-3.5 rounded-2xl rounded-tl-none max-w-[90%] text-[10px] leading-relaxed space-y-2">
+                                        <p>👋 Chào bạn! Mình là <i>Chef AI</i> - trợ lý nêm nếm & cứu hộ bếp ảo của bạn.
+                                        </p>
+                                        <p>Mình thấy bạn đang xem công thức món <b id="chefai-recipe-context">"Sữa chua
+                                                mix trái cây"</b>.</p>
+                                        <p>Bạn cần mình tư vấn điều gì? Hãy chọn các gợi ý nhanh phía dưới hoặc hỏi tự
+                                            do nhé! 🧑‍🍳</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Scrollable Quick Action Chips Container from 09.25.39.png -->
+                            <div class="px-4 py-2 border-t border-gray-50 bg-white overflow-x-auto whitespace-nowrap scrollbar-hide flex gap-1.5"
+                                id="suggestedChips">
+                                <button onclick="sendQuickMessage('🧂 Cứu món mặn')"
+                                    class="inline-flex items-center gap-1 bg-gray-50 border border-gray-100 hover:bg-brand-50 hover:border-brand-100 text-[10px] text-gray-700 font-medium px-3 py-1.5 rounded-full shrink-0 transition-all">
+                                    🧂 Cứu món mặn
+                                </button>
+                                <button onclick="sendQuickMessage('🌶️ Giảm vị cay')"
+                                    class="inline-flex items-center gap-1 bg-gray-50 border border-gray-100 hover:bg-brand-50 hover:border-brand-100 text-[10px] text-gray-700 font-medium px-3 py-1.5 rounded-full shrink-0 transition-all">
+                                    🌶️ Giảm vị cay
+                                </button>
+                                <button onclick="sendQuickMessage('🔥 Xử lý cháy khét')"
+                                    class="inline-flex items-center gap-1 bg-gray-50 border border-gray-100 hover:bg-brand-50 hover:border-brand-100 text-[10px] text-gray-700 font-medium px-3 py-1.5 rounded-full shrink-0 transition-all">
+                                    🔥 Xử lý cháy khét
+                                </button>
+                            </div>
+
+                            <!-- Dynamic Input Panel from 09.25.39.png -->
+                            <div class="px-3 pb-3 pt-1.5 bg-white border-t border-gray-50 flex items-center gap-2">
+                                <input type="text" id="chefai-input" placeholder="Hỏi Chef AI nêm nếm, thay thế..."
+                                    class="flex-1 bg-gray-50 hover:bg-gray-100 focus:bg-white border border-gray-100 focus:border-brand-200 rounded-xl px-3.5 py-2 text-[10px] text-gray-700 placeholder-gray-400 focus:outline-none transition-all"
+                                    onkeypress="handleChefKeyPress(event)">
+                                <button onclick="sendTypedMessage()"
+                                    class="bg-brand-500 hover:bg-brand-600 active:scale-95 text-white w-8 h-8 rounded-full flex items-center justify-center shadow shadow-brand-500/20 transition-all">
+                                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Phone Bottom Tab Navigator - MATCHING EXACTLY SCREENSHOTS (5 TABS) -->
+                        <div
+                            class="absolute bottom-0 left-0 right-0 bg-white/90 backdrop-blur border-t border-gray-100 px-3 py-2 flex justify-between items-center z-40">
+                            <!-- TAB 1: Trang chủ -->
+                            <button onclick="switchScreen('home')"
+                                class="flex flex-col items-center justify-center text-brand-500" id="nav-home">
+                                <i data-lucide="home" class="w-4.5 h-4.5"></i>
+                                <span class="text-[8px] font-bold mt-0.5">Trang chủ</span>
+                            </button>
+                            <!-- TAB 2: Khám phá -->
+                            <button onclick="switchScreen('explore')"
+                                class="flex flex-col items-center justify-center text-gray-400 hover:text-brand-500"
+                                id="nav-explore">
+                                <i data-lucide="search" class="w-4.5 h-4.5"></i>
+                                <span class="text-[8px] font-bold mt-0.5">Khám phá</span>
+                            </button>
+                            <!-- TAB 3: Cộng đồng -->
+                            <button onclick="switchScreen('community')"
+                                class="flex flex-col items-center justify-center text-gray-400 hover:text-brand-500"
+                                id="nav-community">
+                                <i data-lucide="users" class="w-4.5 h-4.5"></i>
+                                <span class="text-[8px] font-bold mt-0.5">Cộng đồng</span>
+                            </button>
+                            <!-- TAB 4: Sổ tay -->
+                            <button onclick="switchScreen('cookbook')"
+                                class="flex flex-col items-center justify-center text-gray-400 hover:text-brand-500"
+                                id="nav-cookbook">
+                                <i data-lucide="book-open" class="w-4.5 h-4.5"></i>
+                                <span class="text-[8px] font-bold mt-0.5">Sổ tay</span>
+                            </button>
+                            <!-- TAB 5: Cá nhân -->
+                            <button onclick="switchScreen('profile')"
+                                class="flex flex-col items-center justify-center text-gray-400 hover:text-brand-500"
+                                id="nav-profile">
+                                <i data-lucide="user" class="w-4.5 h-4.5"></i>
+                                <span class="text-[8px] font-bold mt-0.5">Cá nhân</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE FEATURES SECTION -->
+    <section id="features" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-brand-500 text-sm font-extrabold uppercase tracking-widest">Tính năng độc quyền</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-950">
+                    Bản Đồ Giải Pháp Toàn Diện Cho Người Yêu Bếp
+                </h2>
+                <p class="text-gray-600">
+                    Sự kết hợp hoàn hảo giữa công nghệ phần mềm hiện đại và nghệ thuật ẩm thực truyền thống Việt Nam.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1: Chef AI -->
+                <div
+                    class="bg-cream-100 p-8 rounded-3xl border border-cream-200 hover:border-brand-200 hover:shadow-premium transition-all group">
+                    <div
+                        class="w-12 h-12 bg-brand-500 rounded-2xl flex items-center justify-center text-white mb-6 shadow-md shadow-brand-500/20 transform group-hover:-rotate-6 transition-transform">
+                        <i data-lucide="bot" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Trợ lý ảo Chef AI thông minh</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Tích hợp <strong>Gemini 2.5 Flash</strong> hiểu sâu sắc văn hóa ẩm thực Việt Nam. Tư vấn nguyên
+                        liệu thay thế, mẹo chế biến chi tiết theo thời gian thực.
+                    </p>
+                    <div class="bg-white p-3.5 rounded-xl text-xs border border-cream-200">
+                        <span class="text-orange-600 font-bold">Offline Fallback:</span> Chứa sẵn 20 kịch bản mẹo xử lý
+                        khẩn cấp khi không có kết nối internet.
+                    </div>
+                </div>
+
+                <!-- Feature 2: Nutrition Planner -->
+                <div
+                    class="bg-cream-100 p-8 rounded-3xl border border-cream-200 hover:border-brand-200 hover:shadow-premium transition-all group">
+                    <div
+                        class="w-12 h-12 bg-emerald-500 rounded-2xl flex items-center justify-center text-white mb-6 shadow-md shadow-emerald-500/20 transform group-hover:rotate-6 transition-transform">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Tính toán Dinh dưỡng Cá nhân</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Sử dụng thuật toán <strong>Mifflin-St Jeor</strong> chính xác để thiết lập chỉ số BMR, TDEE, từ
+                        đó tự động phân phối tỉ lệ Calo/Protein/Carb/Fat lý tưởng.
+                    </p>
+                    <div class="bg-white p-3.5 rounded-xl text-xs border border-cream-200">
+                        <span class="text-emerald-600 font-bold">Thực đơn khớp Calo:</span> Đề xuất tức thì hơn 20 món
+                        ăn Việt ngon miệng, phù hợp nhất cho 3 bữa ăn.
+                    </div>
+                </div>
+
+                <!-- Feature 3: Meal planner -->
+                <div
+                    class="bg-cream-100 p-8 rounded-3xl border border-cream-200 hover:border-brand-200 hover:shadow-premium transition-all group">
+                    <div
+                        class="w-12 h-12 bg-blue-500 rounded-2xl flex items-center justify-center text-white mb-6 shadow-md shadow-blue-500/20 transform group-hover:rotate-6 transition-transform">
+                        <i data-lucide="calendar" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Lên Lịch Ăn & Xuất Giỏ Chợ</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Lên thực đơn tuần khoa học cho từng bữa sáng/trưa/tối. Hệ thống tự động gom toàn bộ nguyên liệu
+                        của thực đơn tuần để xuất ra giỏ đi chợ thông minh.
+                    </p>
+                    <div class="bg-white p-3.5 rounded-xl text-xs border border-cream-200">
+                        <span class="text-blue-600 font-bold">Đi chợ một chạm:</span> Đánh dấu nguyên liệu đã mua, lưu
+                        template mua sắm tiện lợi cho lần sau.
+                    </div>
+                </div>
+
+                <!-- Feature 4: Cookpad Scraper -->
+                <div
+                    class="bg-cream-100 p-8 rounded-3xl border border-cream-200 hover:border-brand-200 hover:shadow-premium transition-all group">
+                    <div
+                        class="w-12 h-12 bg-orange-500 rounded-2xl flex items-center justify-center text-white mb-6 shadow-md shadow-orange-500/20 transform group-hover:rotate-6 transition-transform">
+                        <i data-lucide="download-cloud" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Đồng bộ tự động từ Cookpad</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Cho phép "cào" công thức trực tiếp từ Cookpad theo từ khóa nấu ăn của bạn ở chế độ chạy nền, tự
+                        động phân tích thành phần dinh dưỡng ảo nhất quán.
+                    </p>
+                </div>
+
+                <!-- Feature 5: Social Feed -->
+                <div
+                    class="bg-cream-100 p-8 rounded-3xl border border-cream-200 hover:border-brand-200 hover:shadow-premium transition-all group">
+                    <div
+                        class="w-12 h-12 bg-purple-500 rounded-2xl flex items-center justify-center text-white mb-6 shadow-md shadow-purple-500/20 transform group-hover:-rotate-6 transition-transform">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Cộng đồng Ẩm thực Sôi động</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Mạng xã hội riêng biệt dành cho người sành ăn. Nơi chia sẻ các bài review công thức nấu nướng
+                        kèm ảnh thật, đánh giá rating sao và bình luận sôi nổi.
+                    </p>
+                </div>
+
+                <!-- Feature 6: Gamification -->
+                <div
+                    class="bg-cream-100 p-8 rounded-3xl border border-cream-200 hover:border-brand-200 hover:shadow-premium transition-all group">
+                    <div
+                        class="w-12 h-12 bg-yellow-500 rounded-2xl flex items-center justify-center text-white mb-6 shadow-md shadow-yellow-500/20 transform group-hover:rotate-6 transition-transform">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Thăng Cấp & Thử Thách Tuần</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Biến hành trình ăn uống khoa học thành một trò chơi thú vị. Nhận điểm kinh nghiệm (XP) sau mỗi
+                        bữa ăn lành mạnh hoặc bài đánh giá để thăng danh hiệu.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE CALCULATOR SECTION (BMR / TDEE INTERACTIVE) -->
+    <section id="nutrition-info" class="py-24 bg-cream-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            <div class="lg:col-span-6 space-y-6">
+                <span class="text-brand-500 text-sm font-extrabold uppercase tracking-widest">Tiêu chuẩn Khoa Học</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-950">
+                    Bao nhiêu Calo là đủ cho mục tiêu của bạn?
+                </h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Fresh Chef ứng dụng thuật toán <strong>Mifflin-St Jeor</strong> chuẩn quốc tế để đo lường lượng năng
+                    lượng tiêu thụ hàng ngày của cơ thể bạn (BMR) và tổng năng lượng cần thiết dựa theo mức độ hoạt động
+                    thể chất (TDEE).
+                </p>
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div
+                            class="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center text-brand-500 shrink-0 mt-1">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Bảo mật hoàn toàn dữ liệu cơ thể</h4>
+                            <p class="text-xs text-gray-500 mt-1">Thông số chiều cao, cân nặng chỉ lưu trữ cục bộ trên
+                                thiết bị của bạn.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div
+                            class="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center text-brand-500 shrink-0 mt-1">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Tính toán tỷ lệ Macro tối ưu hóa</h4>
+                            <p class="text-xs text-gray-500 mt-1">Hệ thống phân phối dinh dưỡng đa lượng lý tưởng cho
+                                mục tiêu giảm cân, tăng cơ hoặc giữ cân lành mạnh.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Widget in Webpage -->
+            <div class="lg:col-span-6 bg-white p-8 rounded-3xl border border-cream-200 shadow-floating">
+                <h3 class="text-xl font-bold text-gray-900 mb-6 text-center">Trình Tính Toán Calo & Dinh Dưỡng</h3>
+
+                <div class="space-y-4">
+                    <!-- Giới tính -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Giới tính</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <button onclick="setWebGender('male')" id="gender-male"
+                                class="py-2.5 bg-brand-50 border-2 border-brand-500 rounded-xl font-bold text-brand-700 text-sm">Nam</button>
+                            <button onclick="setWebGender('female')" id="gender-female"
+                                class="py-2.5 bg-gray-50 border-2 border-gray-100 rounded-xl font-bold text-gray-700 text-sm">Nữ</button>
+                        </div>
+                    </div>
+
+                    <!-- inputs -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Chiều cao (cm)</label>
+                            <input type="number" id="web-height" value="172"
+                                class="w-full bg-cream-100 border border-cream-200 rounded-xl p-3 text-center font-bold text-gray-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Cân nặng (kg)</label>
+                            <input type="number" id="web-weight" value="68"
+                                class="w-full bg-cream-100 border border-cream-200 rounded-xl p-3 text-center font-bold text-gray-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Tuổi (năm)</label>
+                            <input type="number" id="web-age" value="26"
+                                class="w-full bg-cream-100 border border-cream-200 rounded-xl p-3 text-center font-bold text-gray-800">
+                        </div>
+                    </div>
+
+                    <!-- Mức vận động -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Tần suất tập luyện</label>
+                        <select id="web-activity"
+                            class="w-full bg-cream-100 border border-cream-200 rounded-xl p-3 text-sm font-semibold text-gray-800 focus:outline-none">
+                            <option value="1.2">Ít vận động (Chỉ làm việc văn phòng)</option>
+                            <option value="1.375" selected>Vận động nhẹ (Tập nhẹ 1-3 ngày/tuần)</option>
+                            <option value="1.55">Vận động vừa (Tập vừa 3-5 ngày/tuần)</option>
+                            <option value="1.725">Vận động nhiều (Tập nặng 6-7 ngày/tuần)</option>
+                        </select>
+                    </div>
+
+                    <!-- Mục tiêu -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Mục tiêu của bạn</label>
+                        <select id="web-goal"
+                            class="w-full bg-cream-100 border border-cream-200 rounded-xl p-3 text-sm font-semibold text-gray-800 focus:outline-none">
+                            <option value="lose">Giảm mỡ thừa (-500 Kcal)</option>
+                            <option value="maintain" selected>Duy trì vóc dáng (Cân bằng Calo)</option>
+                            <option value="gain">Tăng cơ nạc (+300 Kcal)</option>
+                        </select>
+                    </div>
+
+                    <button onclick="calculateWebNutrition()"
+                        class="w-full py-4 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl shadow-lg shadow-brand-500/20 transform active:scale-95 transition-all uppercase tracking-wider text-sm mt-2">
+                        Tính toán dinh dưỡng cá nhân hóa
+                    </button>
+                </div>
+
+                <!-- Calculator Results Area -->
+                <div class="mt-8 bg-slate-900 text-white p-6 rounded-2xl space-y-4" id="web-results">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                        <span class="text-xs uppercase text-slate-400 font-bold tracking-wider">Lượng Calo khuyến nghị
+                            hàng ngày</span>
+                        <span class="text-2xl font-extrabold text-brand-400" id="result-calories">2,110 Kcal</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-slate-800 p-2.5 rounded-xl">
+                            <div class="text-[10px] text-slate-400 font-bold uppercase mb-0.5">Đạm (Protein)</div>
+                            <div class="text-sm font-extrabold text-brand-300" id="result-protein">132g</div>
+                            <div class="text-[9px] text-slate-500">528 Kcal</div>
+                        </div>
+                        <div class="bg-slate-800 p-2.5 rounded-xl">
+                            <div class="text-[10px] text-slate-400 font-bold uppercase mb-0.5">Tinh bột (Carb)</div>
+                            <div class="text-sm font-extrabold text-emerald-400" id="result-carb">237g</div>
+                            <div class="text-[9px] text-slate-500">948 Kcal</div>
+                        </div>
+                        <div class="bg-slate-800 p-2.5 rounded-xl">
+                            <div class="text-[10px] text-slate-400 font-bold uppercase mb-0.5">Chất béo (Fat)</div>
+                            <div class="text-sm font-extrabold text-orange-400" id="result-fat">70g</div>
+                            <div class="text-[9px] text-slate-500">630 Kcal</div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 p-3 rounded-xl text-[11px] text-slate-300 leading-relaxed text-center">
+                        📊 Đề xuất: Thực đơn của bạn phù hợp nhất với tỉ lệ vàng <strong>25% Protein / 45% Carb / 30%
+                            Fat</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GAMIFICATION SYSTEM DETAILS -->
+    <section id="gamification" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-brand-500 text-sm font-extrabold uppercase tracking-widest">Hành trình Nấu
+                    Nướng</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-950">
+                    Hệ Thống Cấp Bậc & Danh Hiệu Độc Đáo
+                </h2>
+                <p class="text-gray-600">
+                    Ứng dụng cơ chế tích lũy điểm kinh nghiệm (XP) từ các hoạt động hàng ngày để mở khóa huy hiệu và các
+                    mốc danh vị ẩm thực quý giá.
+                </p>
+            </div>
+
+            <!-- XP Table / Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
+                <!-- Level Tier 1 -->
+                <div class="bg-cream-100 p-6 rounded-2xl border border-cream-200 relative overflow-hidden">
+                    <span class="absolute top-2 right-2 text-3xl opacity-30">🍳</span>
+                    <h4 class="text-lg font-bold text-gray-900 mt-2">Tập sự</h4>
+                    <span class="text-xs text-brand-600 font-semibold">Cấp 1 - 5</span>
+                    <p class="text-xs text-gray-500 mt-2 leading-relaxed">Mốc khởi đầu lý thú, học hỏi các kỹ năng bếp
+                        căn bản và công thức cơ bản.</p>
+                    <div class="text-[10px] text-gray-400 font-bold mt-4 uppercase">Yêu cầu: 0 - 1,250 XP</div>
+                </div>
+
+                <!-- Level Tier 2 -->
+                <div class="bg-cream-100 p-6 rounded-2xl border-2 border-brand-200 relative overflow-hidden shadow-sm">
+                    <span class="absolute top-2 right-2 text-3xl opacity-30">🔪</span>
+                    <h4 class="text-lg font-bold text-gray-900 mt-2">Trợ lý đầu bếp</h4>
+                    <span class="text-xs text-brand-600 font-semibold">Cấp 6 - 15</span>
+                    <p class="text-xs text-gray-500 mt-2 leading-relaxed">Sẵn sàng đương đầu với thực đơn tuần và khả
+                        năng tính toán macro dinh dưỡng mượt mà.</p>
+                    <div class="text-[10px] text-brand-500 font-bold mt-4 uppercase">Yêu cầu: 1,250 - 11,250 XP</div>
+                </div>
+
+                <!-- Level Tier 3 -->
+                <div class="bg-cream-100 p-6 rounded-2xl border border-cream-200 relative overflow-hidden">
+                    <span class="absolute top-2 right-2 text-3xl opacity-30">👨‍🍳</span>
+                    <h4 class="text-lg font-bold text-gray-900 mt-2">Đầu bếp chính</h4>
+                    <span class="text-xs text-brand-600 font-semibold">Cấp 16 - 30</span>
+                    <p class="text-xs text-gray-500 mt-2 leading-relaxed">Làm chủ hoàn toàn các món ăn phức tạp, tích
+                        cực chia sẻ và tương tác trong cộng đồng.</p>
+                    <div class="text-[10px] text-gray-400 font-bold mt-4 uppercase">Yêu cầu: 11,250 - 45,000 XP</div>
+                </div>
+
+                <!-- Level Tier 4 -->
+                <div class="bg-cream-100 p-6 rounded-2xl border border-cream-200 relative overflow-hidden">
+                    <span class="absolute top-2 right-2 text-3xl opacity-30">👑</span>
+                    <h4 class="text-lg font-bold text-gray-900 mt-2">Bếp trưởng huyền thoại</h4>
+                    <span class="text-xs text-brand-600 font-semibold">Cấp 31+</span>
+                    <p class="text-xs text-gray-500 mt-2 leading-relaxed">Được nể phục bởi hàng ngàn người dùng, đóng
+                        góp tinh hoa ẩm thực đỉnh cao nhất.</p>
+                    <div class="text-[10px] text-gray-400 font-bold mt-4 uppercase">Yêu cầu: Trên 45,000 XP</div>
+                </div>
+            </div>
+
+            <!-- Badge collection showroom -->
+            <div class="bg-cream-100 rounded-3xl p-8 border border-cream-200">
+                <h3 class="text-lg font-bold text-gray-900 mb-6 text-center md:text-left">Bộ Sưu Tập Huy Hiệu Khuyến
+                    Khích</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">
+                    <div class="bg-white p-4 rounded-xl text-center border border-cream-200 flex flex-col items-center">
+                        <span class="text-3xl mb-1">🔥</span>
+                        <div class="font-bold text-xs text-gray-900">Chiến binh bếp</div>
+                        <span class="text-[9px] text-gray-400 mt-0.5">Chuỗi nấu ăn 7 ngày</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center border border-cream-200 flex flex-col items-center">
+                        <span class="text-3xl mb-1">🌱</span>
+                        <div class="font-bold text-xs text-gray-900">Người ăn sạch</div>
+                        <span class="text-[9px] text-gray-400 mt-0.5">10 công thức chay</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center border border-cream-200 flex flex-col items-center">
+                        <span class="text-3xl mb-1">💬</span>
+                        <div class="font-bold text-xs text-gray-900">Cây bút ẩm thực</div>
+                        <span class="text-[9px] text-gray-400 mt-0.5">Viết 5 đánh giá sâu sắc</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center border border-cream-200 flex flex-col items-center">
+                        <span class="text-3xl mb-1">🤖</span>
+                        <div class="font-bold text-xs text-gray-900">Bạn thân AI</div>
+                        <span class="text-[9px] text-gray-400 mt-0.5">Hỏi Chef AI 20 câu</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center border border-cream-200 flex flex-col items-center">
+                        <span class="text-3xl mb-1">🛒</span>
+                        <div class="font-bold text-xs text-gray-900">Thần đi chợ</div>
+                        <span class="text-[9px] text-gray-400 mt-0.5">Lưu 3 mẫu đi chợ</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center border border-cream-200 flex flex-col items-center">
+                        <span class="text-3xl mb-1">🎖️</span>
+                        <div class="font-bold text-xs text-gray-900">Người tiên phong</div>
+                        <span class="text-[9px] text-gray-400 mt-0.5">Tham gia Preference Quiz</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST & REVIEWS SECTION -->
+    <section class="py-24 bg-[#F2F0E8] relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-brand-500 text-sm font-extrabold uppercase tracking-widest">Ý kiến cộng đồng</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-950">Được yêu thích bởi ngàn người nội trợ</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm relative space-y-4">
+                    <div class="flex text-yellow-400">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic">
+                        "Fresh Chef cứu rỗi gia đình tôi mỗi tối. Trước đây luôn mệt mỏi nghĩ xem ăn gì hôm nay, nay chỉ
+                        cần 1 cú click là có thực đơn chuẩn calo kèm cả danh sách đi chợ, tiện lợi vô cùng!"
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div
+                            class="w-10 h-10 rounded-full bg-brand-200 flex items-center justify-center font-bold text-brand-700">
+                            MT</div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-900">Minh Trang</div>
+                            <div class="text-xs text-gray-400">Nội trợ tại TP.HCM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm relative space-y-4">
+                    <div class="flex text-yellow-400">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic">
+                        "Trợ lý Chef AI của app siêu thực sự! Khi bếp tôi bị mặn, tôi hỏi AI và nhận được kịch bản
+                        offline ngay lập tức khi mạng nhà chập chờn. Không ngờ ứng dụng miễn phí lại mượt như vậy."
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div
+                            class="w-10 h-10 rounded-full bg-emerald-200 flex items-center justify-center font-bold text-emerald-700">
+                            DH</div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-900">Duy Hoàng</div>
+                            <div class="text-xs text-gray-400">Kỹ sư phần mềm Hà Nội</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm relative space-y-4">
+                    <div class="flex text-yellow-400">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic">
+                        "Là người tập gym, tôi cực kỳ coi trọng tỷ lệ macro Protein/Carbs/Fat. Fresh Chef giúp tôi tính
+                        toán TDEE chuẩn xác và tự lọc các món ăn khớp calo mà không cần đo đạc mệt mỏi."
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div
+                            class="w-10 h-10 rounded-full bg-orange-200 flex items-center justify-center font-bold text-orange-700">
+                            QA</div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-900">Quốc Anh</div>
+                            <div class="text-xs text-gray-400">Gymmer & Fitness Coach</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-brand-500 text-sm font-extrabold uppercase tracking-widest">Hỗ trợ khách hàng</span>
+                <h2 class="text-3xl font-extrabold text-gray-950">Giải đáp thắc mắc thường gặp</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="border border-cream-200 rounded-2xl overflow-hidden">
+                    <button
+                        class="w-full text-left p-6 font-bold text-gray-900 flex justify-between items-center hover:bg-cream-50 transition-colors focus:outline-none"
+                        onclick="toggleFaq(this)">
+                        <span>Ứng dụng Fresh Chef có miễn phí hoàn toàn không?</span>
+                        <i data-lucide="chevron-down"
+                            class="w-5 h-5 text-gray-400 transform transition-transform duration-200"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 bg-cream-50/50">
+                        <p class="p-6 text-sm text-gray-600 leading-relaxed border-t border-cream-100">
+                            Vâng, Fresh Chef được cung cấp hoàn toàn miễn phí không đi kèm phí đăng ký tháng hay quảng
+                            cáo khó chịu. Chúng tôi nỗ lực phổ cập lối sống ăn uống khoa học lành mạnh cho mọi gia đình
+                            Việt.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="border border-cream-200 rounded-2xl overflow-hidden">
+                    <button
+                        class="w-full text-left p-6 font-bold text-gray-900 flex justify-between items-center hover:bg-cream-50 transition-colors focus:outline-none"
+                        onclick="toggleFaq(this)">
+                        <span>Hệ thống Offline Fallback Engine hoạt động như thế nào?</span>
+                        <i data-lucide="chevron-down"
+                            class="w-5 h-5 text-gray-400 transform transition-transform duration-200"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 bg-cream-50/50">
+                        <p class="p-6 text-sm text-gray-600 leading-relaxed border-t border-cream-100">
+                            Trong trường hợp mạng chập chờn hoặc hết lưu lượng dữ liệu di động, hệ thống chatbot AI của
+                            chúng tôi sẽ tự động chuyển đổi sang bộ máy tìm kiếm từ khóa cục bộ, cung cấp ngay lập tức
+                            20 mẹo khẩn cấp thông dụng như: chữa nồi canh bị mặn, khử mùi tanh cá, chống cay mắt khi
+                            thái hành, bảo quản rau tươi... hoàn toàn không cần kết nối Internet.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="border border-cream-200 rounded-2xl overflow-hidden">
+                    <button
+                        class="w-full text-left p-6 font-bold text-gray-900 flex justify-between items-center hover:bg-cream-50 transition-colors focus:outline-none"
+                        onclick="toggleFaq(this)">
+                        <span>Thông số Mifflin-St Jeor là gì? Có chính xác không?</span>
+                        <i data-lucide="chevron-down"
+                            class="w-5 h-5 text-gray-400 transform transition-transform duration-200"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 bg-cream-50/50">
+                        <p class="p-6 text-sm text-gray-600 leading-relaxed border-t border-cream-100">
+                            Mifflin-St Jeor là một trong những công thức y khoa tính toán tỷ lệ trao đổi chất cơ bản
+                            (BMR) chuẩn xác nhất hiện nay được sử dụng rộng rãi bởi các chuyên gia dinh dưỡng toàn cầu.
+                            Công thức lấy thông tin từ cân nặng, chiều cao, tuổi tác và giới tính để ước lượng năng
+                            lượng cơ bản của bạn với sai số cực nhỏ.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD / FOOTER CALL TO ACTION -->
+    <section id="download"
+        class="py-24 bg-gradient-to-br from-brand-500 to-rose-600 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/10 -z-10"></div>
+        <!-- Decorative shapes -->
+        <div class="absolute top-1/2 left-10 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+        <div class="absolute top-0 right-10 w-80 h-80 bg-orange-300/10 rounded-full blur-2xl"></div>
+
+        <div class="max-w-5xl mx-auto px-6 text-center space-y-8">
+            <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Bắt đầu hành trình ăn ngon khoa học ngay hôm
+                nay</h2>
+            <p class="text-lg text-brand-100 max-w-2xl mx-auto leading-relaxed">
+                Tải ứng dụng Fresh Chef miễn phí trên App Store & Google Play. Đồng hành cùng trợ lý bếp núc đỉnh cao và
+                thay đổi vóc dáng của bạn bền vững.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
+                <a href="#"
+                    class="w-full sm:w-auto bg-white hover:bg-cream-100 text-brand-600 font-bold px-8 py-4 rounded-2xl shadow-xl transition-all flex items-center justify-center gap-3">
+                    <i data-lucide="play" class="w-6 h-6 fill-current"></i>
+                    <span>Google Play Store</span>
+                </a>
+                <a href="#"
+                    class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-bold px-8 py-4 rounded-2xl shadow-xl transition-all flex items-center justify-center gap-3 border border-slate-700">
+                    <i data-lucide="apple" class="w-6 h-6 fill-current"></i>
+                    <span>Apple App Store</span>
+                </a>
+            </div>
+
+            <div class="pt-12 text-sm text-brand-200 flex flex-wrap justify-center gap-8">
+                <span>✓ Không có quảng cáo</span>
+                <span>✓ Không cần đăng ký thẻ tín dụng</span>
+                <span>✓ Bảo mật dữ liệu cá nhân 100%</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- REAL FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-brand-500 rounded-xl flex items-center justify-center text-white">
+                        <i data-lucide="chef-hat" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-lg font-bold text-white">Fresh Chef</span>
+                </div>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Trợ lý sức khỏe và ẩm thực đỉnh cao ứng dụng trí tuệ nhân tạo thế hệ mới. Toàn diện về tính toán
+                    dinh dưỡng, chuẩn bị món ăn & kết nối cộng đồng.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-sm mb-4">Điều hướng nhanh</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#features" class="hover:text-white transition-colors">Tính năng chính</a></li>
+                    <li><a href="#simulator" class="hover:text-white transition-colors">Dùng thử giả lập</a></li>
+                    <li><a href="#nutrition-info" class="hover:text-white transition-colors">Đo lường Calo</a></li>
+                    <li><a href="#gamification" class="hover:text-white transition-colors">Hệ thống cấp bậc</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-sm mb-4">Phân hệ Specs</h4>
+                <ul class="space-y-2 text-xs text-slate-500">
+                    <li>Sequelize & SQLite Database</li>
+                    <li>Gemini 2.5 Flash API</li>
+                    <li>React Native Mobile App</li>
+                    <li>Cookpad Crawler Service</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-sm mb-4">Đơn vị chủ quản</h4>
+                <p class="text-xs text-slate-500 leading-relaxed mb-2">
+                    Dự án phần mềm thuộc hệ sinh thái Chicken Labs.
+                </p>
+                <div class="flex space-x-4 pt-2">
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="facebook"
+                            class="w-5 h-5"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="instagram"
+                            class="w-5 h-5"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="twitter"
+                            class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-12 mt-12 border-t border-slate-900 text-center text-xs text-slate-600">
+            © 2026 Fresh Chef. All rights reserved. Phát triển bởi đội ngũ kỹ sư yêu ẩm thực.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR INTERACTIVE DEMO SIMULATOR -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Web Page Custom Sticky Header behavior
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md', 'py-3');
+                header.classList.remove('shadow-sm', 'py-4');
+            } else {
+                header.classList.add('shadow-sm', 'py-4');
+                header.classList.remove('shadow-md', 'py-3');
+            }
+        });
+
+        // Toggle FAQ Accordion
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // close other FAQs
+                document.querySelectorAll('.border-cream-200').forEach(faq => {
+                    const c = faq.querySelector('div');
+                    const i = faq.querySelector('button i');
+                    if (c && c !== content) {
+                        c.style.maxHeight = '0px';
+                        if (i) i.style.transform = 'rotate(0deg)';
+                    }
+                });
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Web Calo Calculator (Interactive)
+        let webGender = 'male';
+        function setWebGender(gender) {
+            webGender = gender;
+            const btnMale = document.getElementById('gender-male');
+            const btnFemale = document.getElementById('gender-female');
+            if (gender === 'male') {
+                btnMale.className = "py-2.5 bg-brand-50 border-2 border-brand-500 rounded-xl font-bold text-brand-700 text-sm";
+                btnFemale.className = "py-2.5 bg-gray-50 border-2 border-gray-100 rounded-xl font-bold text-gray-700 text-sm";
+            } else {
+                btnFemale.className = "py-2.5 bg-brand-50 border-2 border-brand-500 rounded-xl font-bold text-brand-700 text-sm";
+                btnMale.className = "py-2.5 bg-gray-50 border-2 border-gray-100 rounded-xl font-bold text-gray-700 text-sm";
+            }
+            calculateWebNutrition();
+        }
+
+        // Mifflin-St Jeor formula implementation
+        function calculateWebNutrition() {
+            const h = parseFloat(document.getElementById('web-height').value);
+            const w = parseFloat(document.getElementById('web-weight').value);
+            const a = parseFloat(document.getElementById('web-age').value);
+            const activity = parseFloat(document.getElementById('web-activity').value);
+            const goal = document.getElementById('web-goal').value;
+
+            let bmr = 0;
+            if (webGender === 'male') {
+                bmr = 10 * w + 6.25 * h - 5 * a + 5;
+            } else {
+                bmr = 10 * w + 6.25 * h - 5 * a - 161;
+            }
+
+            let tdee = bmr * activity;
+            let targetCalories = tdee;
+
+            if (goal === 'lose') {
+                targetCalories = tdee - 500;
+            } else if (goal === 'gain') {
+                targetCalories = tdee + 300;
+            }
+
+            targetCalories = Math.round(targetCalories);
+
+            let proteinGrams = Math.round((targetCalories * 0.25) / 4);
+            let carbGrams = Math.round((targetCalories * 0.45) / 4);
+            let fatGrams = Math.round((targetCalories * 0.30) / 9);
+
+            document.getElementById('result-calories').innerText = targetCalories.toLocaleString() + " Kcal";
+            document.getElementById('result-protein').innerText = proteinGrams + "g";
+            document.getElementById('result-carb').innerText = carbGrams + "g";
+            document.getElementById('result-fat').innerText = fatGrams + "g";
+
+            // Sync with mock-up container if active
+            const mockH = document.getElementById('mock-height');
+            if (mockH) {
+                mockH.value = h;
+                document.getElementById('mock-weight').value = w;
+                document.getElementById('mock-age').value = a;
+                document.getElementById('mock-goal').value = goal;
+                calculateMockMacros();
+            }
+        }
+
+        // Mock Phone Screen Switcher - MATCHING 5 TAB NAMES
+        function switchScreen(screenName) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            const activeScreen = document.getElementById('screen-' + screenName);
+            if (activeScreen) {
+                activeScreen.classList.add('active');
+            }
+
+            // Close Chef AI Assistant sheet when navigating to other sections, to prevent overlaying
+            if (screenName !== 'home') {
+                closeChefAiModalOnly();
+            }
+
+            const navs = ['home', 'explore', 'community', 'cookbook', 'profile'];
+            navs.forEach(nav => {
+                const btn = document.getElementById('nav-' + nav);
+                if (btn) {
+                    if (nav === screenName) {
+                        btn.classList.add('text-brand-500');
+                        btn.classList.remove('text-gray-400');
+                    } else {
+                        btn.classList.remove('text-brand-500');
+                        btn.classList.add('text-gray-400');
+                    }
+                }
+            });
+        }
+
+        // Simulator Macro Calculator
+        function calculateMockMacros() {
+            const h = parseFloat(document.getElementById('mock-height').value) || 170;
+            const w = parseFloat(document.getElementById('mock-weight').value) || 65;
+            const a = parseFloat(document.getElementById('mock-age').value) || 25;
+            const goal = document.getElementById('mock-goal').value;
+
+            let bmr = 10 * w + 6.25 * h - 5 * a + 5;
+            let tdee = bmr * 1.375;
+
+            if (goal === 'lose') {
+                tdee -= 500;
+            } else if (goal === 'gain') {
+                tdee += 300;
+            }
+
+            const targetCal = Math.round(tdee);
+            document.getElementById('mock-tdee-val').innerText = targetCal.toLocaleString() + " Kcal";
+
+            let p = Math.round((targetCal * 0.25) / 4);
+            let c = Math.round((targetCal * 0.45) / 4);
+            let f = Math.round((targetCal * 0.30) / 9);
+
+            document.getElementById('p-gram').innerText = p + "g / " + Math.round(targetCal * 0.25) + " Kcal";
+            document.getElementById('c-gram').innerText = c + "g / " + Math.round(targetCal * 0.45) + " Kcal";
+            document.getElementById('f-gram').innerText = f + "g / " + Math.round(targetCal * 0.30) + " Kcal";
+        }
+
+        // TOGGLE CHEF AI BOTTOM SHEET OVERLAY (09.25.39.png DESIGN)
+        let isChefAiOpen = false;
+        function toggleChefAiModal() {
+            const sheet = document.getElementById('chefai-bottom-sheet');
+            isChefAiOpen = !isChefAiOpen;
+            if (isChefAiOpen) {
+                sheet.style.transform = 'translateY(0)';
+                // scroll to bottom of chat
+                setTimeout(() => {
+                    const chatBox = document.getElementById('chatBox');
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }, 100);
+            } else {
+                sheet.style.transform = 'translateY(100%)';
+            }
+        }
+
+        function closeChefAiModalOnly() {
+            const sheet = document.getElementById('chefai-bottom-sheet');
+            isChefAiOpen = false;
+            sheet.style.transform = 'translateY(100%)';
+        }
+
+        // Open recipe details and trigger Chef AI sheet with dynamic context
+        function openRecipeDetail(recipeName) {
+            document.getElementById('chefai-recipe-context').innerText = `"${recipeName}"`;
+
+            // clear dynamic responses to avoid clutter, keep default layout or append custom hint
+            const chatBox = document.getElementById('chatBox');
+            chatBox.innerHTML = `
+                <div class="flex items-start">
+                    <div class="bg-[#F2F4F7] text-gray-800 p-3.5 rounded-2xl rounded-tl-none max-w-[90%] text-[10px] leading-relaxed space-y-2 animate-fadeIn">
+                        <p>👋 Chào bạn! Mình là <i>Chef AI</i> - trợ lý nêm nếm & cứu hộ bếp ảo của bạn.</p>
+                        <p>Mình thấy bạn đang xem công thức món <b>"${recipeName}"</b>.</p>
+                        <p>Bạn cần mình tư vấn điều gì? Hãy chọn các gợi ý nhanh phía dưới hoặc hỏi tự do nhé! 🧑‍🍳</p>
+                    </div>
+                </div>
+            `;
+
+            // Automatically open Chef AI overlay just like in the application flows
+            isChefAiOpen = false;
+            toggleChefAiModal();
+        }
+
+        // INTERACTIVE CHEF AI CHAT STREAM LOGIC
+        const chefAiResponses = {
+            "🧂 cứu món mặn": "💡 <b>Cách cứu món mặn tức thì:</b><br>1. <b>Khoai tây sống:</b> Thả vài lát khoai tây dày vào nồi canh/kho trong 10 phút. Khoai sẽ hút muối thừa.<br>2. <b>Vị chua:</b> Thêm vài giọt chanh hoặc giấm táo.<br>3. <b>Chất ngọt:</b> Thêm chút xíu mật ong/đường để cân bằng.",
+            "🌶️ giảm vị cay": "💡 <b>Cách giảm cay cực nhạy:</b><br>1. <b>Thêm béo:</b> Chất béo hòa tan Capsaicin. Thêm nước cốt dừa, sữa tươi, bơ hoặc xíu dầu ăn.<br>2. <b>Vị chua ngọt:</b> Vắt chanh hoặc thêm đường để làm dịu vị rát của ớt.",
+            "🔥 xử lý cháy khét": "💡 <b>Cứu hộ món cháy khét:</b><br>1. <b>Ngừng nấu ngay:</b> Múc phần thức ăn ở trên sang nồi mới (tuyệt đối không cạo phần cháy bám ở đáy).<br>2. <b>Khử mùi khét:</b> Thêm xốt đậm đà (như sốt cà chua, dầu hào, hành tỏi phi) để át mùi khói còn bám lại."
+        };
+
+        function sendQuickMessage(text) {
+            appendUserMessage(text);
+            showTypingIndicator();
+
+            setTimeout(() => {
+                removeTypingIndicator();
+                const key = text.toLowerCase().trim();
+                const response = chefAiResponses[key] || "💡 Mình đã nhận được câu hỏi! Hãy thử hỏi về các mẹo chữa mặn, chữa cay hoặc cháy khét để nhận cứu trợ tức thì nhé.";
+                appendChefMessage(response);
+            }, 1000);
+        }
+
+        function handleChefKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendTypedMessage();
+            }
+        }
+
+        function sendTypedMessage() {
+            const input = document.getElementById('chefai-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendUserMessage(text);
+            input.value = '';
+            showTypingIndicator();
+
+            setTimeout(() => {
+                removeTypingIndicator();
+
+                let responseText = "💡 Trợ lý bếp khuyên bạn: Khi nếm nếm, hãy thêm gia vị từ từ từng chút một. Bạn có thể dùng thử các gợi ý khẩn cấp nhanh phía trên để cứu trợ món mặn, món cay hay cháy khét nhé!";
+
+                const lowerText = text.toLowerCase();
+                if (lowerText.includes('mặn') || lowerText.includes('muối')) {
+                    responseText = chefAiResponses["🧂 cứu món mặn"];
+                } else if (lowerText.includes('cay') || lowerText.includes('ớt')) {
+                    responseText = chefAiResponses["🌶️ giảm vị cay"];
+                } else if (lowerText.includes('cháy') || lowerText.includes('khét')) {
+                    responseText = chefAiResponses["🔥 xử lý cháy khét"];
+                } else if (lowerText.includes('sữa chua') || lowerText.includes('trái cây')) {
+                    responseText = "💡 <b>Mẹo cho món Sữa chua mix trái cây:</b> Bạn nên chọn trái cây tươi ráo nước (dâu tây, kiwi, xoài) thái hạt lựu nhỏ. Tránh mix các quả quá chua cùng lúc để sữa chua không bị tách nước hay quá chua gắt nhé!";
+                } else if (lowerText.includes('bánh mì') || lowerText.includes('đậu biếc')) {
+                    responseText = "💡 <b>Mẹo làm Bánh mì gối hoa đậu biếc:</b> Hãy ngâm hoa đậu biếc khô với nước nóng khoảng 15 phút để lấy được màu xanh lam tinh khiết nhất trước khi trộn bột nhào bánh nhé!";
+                }
+
+                appendChefMessage(responseText);
+            }, 1100);
+        }
+
+        function appendUserMessage(text) {
+            const chatBox = document.getElementById('chatBox');
+            const msgHtml = `
+                <div class="flex items-start justify-end gap-1.5 animate-fadeIn">
+                    <div class="bg-brand-500 text-white p-2.5 rounded-2xl rounded-tr-none max-w-[85%] text-[10px] shadow-sm">
+                        ${text}
+                    </div>
+                    <div class="w-5 h-5 bg-slate-200 text-slate-700 rounded-full flex items-center justify-center font-bold text-[8px] shrink-0">Bạn</div>
+                </div>
+            `;
+            chatBox.insertAdjacentHTML('beforeend', msgHtml);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function appendChefMessage(htmlContent) {
+            const chatBox = document.getElementById('chatBox');
+            const msgHtml = `
+                <div class="flex items-start gap-1.5 animate-fadeIn">
+                    <div class="w-5 h-5 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center font-bold text-[8px] shrink-0">Chef</div>
+                    <div class="bg-[#F2F4F7] text-gray-800 p-3 rounded-2xl rounded-tl-none max-w-[85%] text-[10px] leading-relaxed shadow-inner-soft">
+                        ${htmlContent}
+                    </div>
+                </div>
+            `;
+            chatBox.insertAdjacentHTML('beforeend', msgHtml);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Loading Typing Indicator
+        function showTypingIndicator() {
+            const chatBox = document.getElementById('chatBox');
+            const indicatorHtml = `
+                <div id="typing-indicator" class="flex items-start gap-1.5 animate-fadeIn">
+                    <div class="w-5 h-5 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center font-bold text-[8px] shrink-0">Chef</div>
+                    <div class="bg-gray-100 text-gray-500 px-3 py-2 rounded-2xl rounded-tl-none text-[9px] flex items-center gap-1">
+                        <span class="w-1 h-1 bg-gray-400 rounded-full animate-bounce"></span>
+                        <span class="w-1 h-1 bg-gray-400 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                        <span class="w-1 h-1 bg-gray-400 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                    </div>
+                </div>
+            `;
+            chatBox.insertAdjacentHTML('beforeend', indicatorHtml);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        // Initial setup run
+        calculateWebNutrition();
+    </script>
+</body>
+
+</html>
